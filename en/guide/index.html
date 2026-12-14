@@ -7,8 +7,13 @@
   <link rel="canonical" href="/en/guide.html">
   <title>Redirecting...</title>
   <script>
-    const anchor = window.location.hash.slice(1);
-    window.location.replace(`/en/guide.html${anchor? `#${anchor}`: ""}`);
+{
+  const target = "/en/guide.html";
+  const anchor = window.location.hash.slice(1);
+  window.location.replace(
+    anchor && !target.includes("#") ? target + "#" + anchor : target,
+  );
+}
   </script>
 </head>
 <body>
